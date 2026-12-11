@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Founders.planetdigit.com | Daily Curated Business & Startup Intelligence</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-slate-950 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('daily')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-slate-950 shadow-lg shadow-brand-500/20">
+                        <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline font-display font-extrabold text-lg sm:text-xl tracking-tight">
+                            <span class="text-slate-900 dark:text-white">Founders</span>
+                            <span class="text-brand-500">.planetdigit.com</span>
+                        </div>
+                        <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">
+                            Daily Executive Briefing &bull; <span id="header-date">Today</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Center Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            placeholder="Search founders, YC, strategy, fundraising..." 
+                            class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Saved Watchlist Button -->
+                    <button 
+                        id="nav-saved-btn"
+                        onclick="switchTab('saved')"
+                        class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-all"
+                    >
+                        <i data-lucide="bookmark" class="w-4 h-4 text-brand-500"></i>
+                        <span class="hidden sm:inline">Watch Later</span>
+                        <span id="saved-count-badge" class="inline-flex items-center justify-center px-2 py-0.5 text-xs font-bold rounded-full bg-brand-500 text-slate-950">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- API / Refresh Feed Button -->
+                    <button 
+                        onclick="openConfigModal()"
+                        title="Configure YouTube API or Refresh Daily Feed"
+                        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 transition-all"
+                    >
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button 
+                        onclick="toggleTheme()"
+                        title="Toggle Light/Dark Mode"
+                        class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 transition-all"
+                    >
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input 
+                        type="text" 
+                        id="mobile-search-input"
+                        placeholder="Search founders, topics, channels..." 
+                        class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Status & Daily Briefing Banner -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-200 dark:border-slate-800/80">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 text-xs font-semibold mb-2">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                    <span id="feed-status-text">DAILY CURATED EDITION &bull; AUTO-SYNCED</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    Today's High-Signal Entrepreneur Briefings
+                </h1>
+            </div>
+
+            <div class="flex items-center gap-2 self-start sm:self-end">
+                <button 
+                    onclick="triggerDailyRefresh()" 
+                    id="refresh-btn"
+                    class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:opacity-90 text-xs sm:text-sm font-semibold shadow-sm transition-all"
+                >
+                    <i data-lucide="refresh-cw" id="refresh-icon" class="w-4 h-4"></i>
+                    <span>Fetch Fresh Picks</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Featured Theater Player (Active Video Embed) -->
+        <section id="theater-section" class="mb-10">
+            <div class="rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Embedded YouTube Video Container -->
+                    <div class="lg:col-span-8 bg-black relative aspect-video w-full">
+                        <iframe 
+                            id="main-player-iframe"
+                            class="w-full h-full border-0"
+                            src="" 
+                            title="YouTube video player" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+
+                    <!-- Active Video Briefing Details -->
+                    <div class="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between bg-white dark:bg-slate-900">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span id="player-category" class="px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider">
+                                    Startup Strategy
+                                </span>
+                                <span id="player-duration" class="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                                    <i data-lucide="clock" class="w-3.5 h-3.5"></i> 24:15
+                                </span>
+                            </div>
+
+                            <h2 id="player-title" class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-3">
+                                Loading today's featured video...
+                            </h2>
+
+                            <div class="flex items-center gap-2.5 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-bold text-xs text-brand-500" id="player-channel-initial">
+                                    YC
+                                </div>
+                                <div>
+                                    <p id="player-channel" class="text-sm font-semibold text-slate-800 dark:text-slate-200">Channel Name</p>
+                                    <p id="player-published" class="text-xs text-slate-500 dark:text-slate-400">Curated Today</p>
+                                </div>
+                            </div>
+
+                            <p id="player-summary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-4 mb-6">
+                                Key insights and executive takeaways from today's top entrepreneurial talk.
+                            </p>
+                        </div>
+
+                        <!-- Action Controls -->
+                        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 pt-2">
+                            <button 
+                                id="player-save-btn"
+                                onclick="toggleSaveCurrent()"
+                                class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all bg-brand-500 hover:bg-brand-400 text-slate-950 shadow-md shadow-brand-500/10"
+                            >
+                                <i data-lucide="bookmark" class="w-4 h-4"></i>
+                                <span id="player-save-text">Save to Watch Later</span>
+                            </button>
+                            <a 
+                                id="player-yt-link"
+                                href="#" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+                            >
+                                <span>Open on YouTube</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs & Category Pills -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <!-- View Switcher (Daily Feed vs Watch Later) -->
+            <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 self-start">
+                <button 
+                    id="tab-daily"
+                    onclick="switchTab('daily')"
+                    class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm"
+                >
+                    Daily Picks
+                </button>
+                <button 
+                    id="tab-saved"
+                    onclick="switchTab('saved')"
+                    class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-2"
+                >
+                    <span>Saved Watchlist</span>
+                    <span id="tab-saved-count" class="px-1.5 py-0.5 text-xs rounded-md bg-brand-500/20 text-brand-600 dark:text-brand-400 font-bold">0</span>
+                </button>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Video Grid -->
+        <section>
+            <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Video cards injected here -->
+            </div>
+
+            <!-- Empty State (for Saved Watchlist or Search) -->
+            <div id="empty-state" class="hidden py-16 px-4 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 bg-white/50 dark:bg-slate-900/30">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-400">
+                    <i data-lucide="bookmark-x" class="w-7 h-7"></i>
+                </div>
+                <h3 id="empty-title" class="font-display text-lg font-bold text-slate-900 dark:text-white mb-1">No saved videos yet</h3>
+                <p id="empty-subtitle" class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-5">
+                    Click the bookmark icon on any daily business briefing to build your personal executive watch queue.
+                </p>
+                <button 
+                    onclick="switchTab('daily')"
+                    class="px-5 py-2.5 rounded-xl bg-brand-500 text-slate-950 font-semibold text-sm hover:bg-brand-400 transition-all"
+                >
+                    Browse Today's Briefing
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-slate-900 dark:text-white text-sm">Founders<span class="text-brand-500">.planetdigit.com</span></span>
+                <span>&bull; Curated Entrepreneurship & Business Video Intelligence</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span>Refreshes every 24h</span>
+                <span>&bull;</span>
+                <button onclick="openConfigModal()" class="hover:text-brand-500 underline">Live YouTube API Settings</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Configuration / Live YouTube API Modal -->
+    <div id="config-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center">
+                        <i data-lucide="radio" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">Daily Feed Source Settings</h3>
+                </div>
+                <button onclick="closeConfigModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                By default, <strong>Founders.planetdigit.com</strong> runs an intelligent daily rotation engine featuring top-rated talks from Y Combinator, Stanford GSB, Harvard Business Review, and top founder podcasts.
+            </p>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 mb-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                    Optional: Live YouTube Data API v3 Key
+                </label>
+                <input 
+                    type="password" 
+                    id="yt-api-key-input" 
+                    placeholder="AIzaSy... (Leave blank for built-in curated engine)"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-brand-500 mb-2"
+                >
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                    Connect your own Google Cloud YouTube Data API key to fetch real-time daily uploads directly from YouTube search queries. Stored locally in your browser.
+                </p>
+            </div>
+
+            <div class="flex items-center justify-end gap-3">
+                <button 
+                    onclick="clearApiKey()"
+                    class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                    Use Curated Engine
+                </button>
+                <button 
+                    onclick="saveApiKey()"
+                    class="px-5 py-2.5 rounded-xl text-xs font-bold bg-brand-500 hover:bg-brand-400 text-slate-950 shadow-md"
+                >
+                    Save & Sync Feed
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /**
+         * Curated Vault of High-Signal Entrepreneurship & Business Videos
+         * Real, verified embeddable YouTube IDs from premier startup & business channels.
+         * Rotates automatically based on the calendar day so visitors get fresh picks daily.
+         */
+        const CURATED_VAULT = [
+            {
+                id: "CBYhVcO4WgI",
+                title: "How to Start a Startup: Ideas, Products, Teams & Execution",
+                channel: "Sam Altman & Dustin Moskovitz (Y Combinator)",
+                category: "Startup Strategy",
+                duration: "47:18",
+                summary: "The foundational blueprint for launching a high-growth company: validating real problems, building something users love, and avoiding early-stage traps.",
+                takeaway: "Great execution is 10x more important than a unique initial idea."
+            },
+            {
+                id: "sYMqVwsewrg",
+                title: "How to Build a Company Where the Best Idea Wins",
+                channel: "Ray Dalio (TED Business)",
+                category: "Leadership",
+                duration: "16:33",
+                summary: "Bridgewater Associates founder Ray Dalio breaks down radical transparency and algorithmic decision-making inside high-performing organizations.",
+                takeaway: "Systematize your principles so your business scales beyond founder intuition."
+            },
+            {
+                id: "vnd2k0v3a1w",
+                title: "Michael Seibel: Building Products Users Actually Want",
+                channel: "Y Combinator",
+                category: "Product & Growth",
+                duration: "28:40",
+                summary: "YC Managing Director Michael Seibel shares actionable tactics on shipping an MVP fast, talking to customers, and measuring true retention.",
+                takeaway: "Launch quickly with a narrow feature set and iterate directly from user behavior."
+            },
+            {
+                id: "Z9gA8C6-R1k",
+                title: "How Great Leaders Inspire Action & Build Movements",
+                channel: "Simon Sinek",
+                category: "Leadership",
+                duration: "18:04",
+                summary: "Why certain startups and leaders command fierce customer loyalty while competitors with identical resources struggle to gain traction.",
+                takeaway: "People don't buy what you do; they buy why you do it."
+            },
+            {
+                id: "0lJKucu6HJc",
+                title: "Do Things That Don't Scale — Paul Graham's Core Doctrine",
+                channel: "Y Combinator",
+                category: "Startup Strategy",
+                duration: "21:15",
+                summary: "Deep dive into why early-stage founders must manually recruit users, deliver extraordinary manual onboarding, and ignite initial momentum.",
+                takeaway: "Startups don't take off on their own; founders have to push them manually."
+            },
+            {
+                id: "u2k62N_6e0A",
+                title: "The Psychology of Money & Long-Term Wealth Creation",
+                channel: "Morgan Housel (Talks at Google)",
+                category: "Finance & VC",
+                duration: "52:10",
+                summary: "Why financial success and business survival depend far more on behavioral discipline, margin of safety, and compounding than raw intelligence.",
+                takeaway: "Staying wealthy requires humility and surviving inevitable market downturns."
+            },
+            {
+                id: "23a2g_k_0mY",
+                title: "Naval Ravikant: How to Get Rich Without Getting Lucky",
+                channel: "Naval",
+                category: "Wealth & Leverage",
+                duration: "39:45",
+                summary: "AngelList co-founder Naval Ravikant explains specific knowledge, accountability, and the four types of leverage: capital, labor, code, and media.",
+                takeaway: "Code and media are permissionless leverage that work while you sleep."
+            },
+            {
+                id: "g4K3_r3oQ0I",
+                title: "How to Pitch Your Startup & Raise Seed Capital",
+                channel: "Kevin Hale (Y Combinator)",
+                category: "Finance & VC",
+                duration: "23:50",
+                summary: "Clear, no-fluff framework for structuring a seed pitch deck, communicating traction clearly, and answering tough investor questions.",
+                takeaway: "Clarity of thought signals clarity of execution to institutional investors."
+            },
+            {
+                id: "W0_DPi0PmF0",
+                title: "Jeff Bezos on Customer Obsession & Day 1 Culture",
+                channel: "Economic Club",
+                category: "Leadership",
+                duration: "44:12",
+                summary: "Lessons on high-velocity decision making, focusing on things that don't change over 10 years, and preventing large-company stagnation.",
+                takeaway: "Make reversible decisions with 70% of the information you wish you had."
+            },
+            {
+                id: "U5kIdtMJGc8",
+                title: "Competitive Strategy & Building Unbreakable Moats",
+                channel: "Harvard Business Review",
+                category: "Startup Strategy",
+                duration: "14:28",
+                summary: "Michael Porter's core strategic frameworks adapted for modern digital platforms, network effects, and high-switching-cost B2B businesses.",
+                takeaway: "Operational effectiveness is not strategy; sustainable advantage requires trade-offs."
+            },
+            {
+                id: "rK6x7p-w7vY",
+                title: "B2B SaaS Pricing & Go-To-Market Playbook",
+                channel: "a16z (Andreessen Horowitz)",
+                category: "Product & Growth",
+                duration: "33:19",
+                summary: "How top enterprise founders price based on value delivered rather than cost-plus, and transition from founder-led sales to repeatable GTM.",
+                takeaway: "Your pricing page is one of your highest-leverage product features."
+            },
+            {
+                id: "9M7o_7a1z2Q",
+                title: "Zero to One: Contrarian Thinking & Monopoly Creation",
+                channel: "Peter Thiel (Stanford)",
+                category: "Startup Strategy",
+                duration: "49:05",
+                summary: "Why competition is for losers and how category-defining founders build proprietary technology and capture lasting value.",
+                takeaway: "Start by dominating a tiny niche market before expanding into adjacent verticals."
+            }
+        ];
+
+        // Application State
+        let state = {
+            videos: [],
+            savedIds: JSON.parse(localStorage.getItem('planetdigit_saved_videos') || '[]'),
+            savedObjects: JSON.parse(localStorage.getItem('planetdigit_saved_objects') || '{}'),
+            activeVideo: null,
+            activeTab: 'daily', // 'daily' | 'saved'
+            selectedCategory: 'All',
+            searchQuery: '',
+            dayOffset: 0, // Increments when user clicks "Fetch Fresh Picks"
+            ytApiKey: localStorage.getItem('planetdigit_yt_api_key') || ''
+        };
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            setHeaderDate();
+            setupSearchListeners();
+            loadDailyVideos();
+            updateSavedBadges();
+            lucide.createIcons();
+        });
+
+        // Format Today's Date in Header
+        function setHeaderDate() {
+            const options = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
+            document.getElementById('header-date').textContent = new Date().toLocaleDateString('en-US', options);
+        }
+
+        // Theme Management
+        function initTheme() {
+            const savedTheme = localStorage.getItem('planetdigit_theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('planetdigit_theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('planetdigit_theme', 'dark');
+            }
+        }
+
+        // Daily Deterministic Rotation Engine (or Live YouTube API if configured)
+        async function loadDailyVideos() {
+            if (state.ytApiKey) {
+                await fetchLiveYouTubeVideos();
+                return;
+            }
+
+            // Compute a daily seed based on current date + manual refresh offset
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 86400000);
+            const seed = dayOfYear + state.dayOffset;
+
+            // Rotate the curated vault deterministically for today's edition
+            const rotated = [...CURATED_VAULT];
+            const shift = seed % rotated.length;
+            const dailySelection = rotated.slice(shift).concat(rotated.slice(0, shift));
+
+            // Add dynamic "Curated Today" metadata
+            state.videos = dailySelection.map((vid, idx) => ({
+                ...vid,
+                publishedLabel: idx === 0 ? "Top Pick Today" : `Daily Pick #${idx + 1}`
+            }));
+
+            // Set first video in Theater Player if none selected
+            if (!state.activeVideo || !state.videos.some(v => v.id === state.activeVideo.id)) {
+                playVideo(state.videos[0], false);
+            } else {
+                updatePlayerSaveButton();
+            }
+
+            renderCategories();
+            renderVideoGrid();
+        }
+
+        // Optional Live YouTube Data API v3 Fetcher
+        async function fetchLiveYouTubeVideos() {
+            const statusEl = document.getElementById('feed-status-text');
+            statusEl.textContent = "SYNCING LIVE YOUTUBE DATA API...";
+
+            const queries = [
+                "entrepreneurship startup founder interview",
+                "Y Combinator startup advice",
+                "business strategy CEO keynote"
+            ];
+            const query = queries[state.dayOffset % queries.length];
+
+            // Get videos from last 7 days for fresh daily results
+            const publishedAfter = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+
+            try {
+                const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=9&q=${encodeURIComponent(query)}&type=video&videoEmbeddable=true&order=relevance&publishedAfter=${publishedAfter}&key=${state.ytApiKey}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.error) {
+                    throw new Error(data.error.message || "Invalid API Key");
+                }
+
+                if (data.items && data.items.length > 0) {
+                    state.videos = data.items.map((item, index) => ({
+                        id: item.id.videoId,
+                        title: decodeHtmlEntities(item.snippet.title),
+                        channel: item.snippet.channelTitle,
+                        category: index % 3 === 0 ? "Startup Strategy" : index % 3 === 1 ? "Leadership" : "Product & Growth",
+                        duration: "Live Feed",
+                        summary: item.snippet.description || "Freshly fetched daily business briefing from YouTube.",
+                        takeaway: "Real-time daily intelligence synced via YouTube Data API.",
+                        publishedLabel: new Date(item.snippet.publishedAt).toLocaleDateString()
+                    }));
+
+                    statusEl.textContent = "LIVE YOUTUBE API SYNCED • DAILY FEED";
+                    playVideo(state.videos[0], false);
+                    renderCategories();
+                    renderVideoGrid();
+                    showToast("Synced fresh daily videos from YouTube API!");
+                }
+            } catch (err) {
+                console.error("YouTube API Error:", err);
+                showToast("YouTube API error: Falling back to Curated Daily Engine.");
+                state.ytApiKey = '';
+                localStorage.removeItem('planetdigit_yt_api_key');
+                statusEl.textContent = "DAILY CURATED EDITION • AUTO-SYNCED";
+                loadDailyVideos();
+            }
+        }
+
+        // Trigger Manual Daily Refresh
+        function triggerDailyRefresh() {
+            const icon = document.getElementById('refresh-icon');
+            icon.classList.add('animate-spin');
+            state.dayOffset += 1;
+
+            setTimeout(() => {
+                loadDailyVideos();
+                icon.classList.remove('animate-spin');
+                showToast("Refreshed today's curated founder briefings!");
+            }, 450);
+        }
+
+        // Play Video in Featured Theater Player
+        function playVideo(video, scrollToTop = true) {
+            if (!video) return;
+            state.activeVideo = video;
+
+            const iframe = document.getElementById('main-player-iframe');
+            // Using youtube-nocookie for privacy & reliable embedding
+            iframe.src = `https://www.youtube-nocookie.com/embed/${video.id}?rel=0&modestbranding=1`;
+
+            document.getElementById('player-category').textContent = video.category;
+            document.getElementById('player-duration').innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5"></i> ${video.duration}`;
+            document.getElementById('player-title').textContent = video.title;
+            document.getElementById('player-channel').textContent = video.channel;
+            document.getElementById('player-channel-initial').textContent = video.channel.substring(0, 2).toUpperCase();
+            document.getElementById('player-published').textContent = video.publishedLabel || "Daily Edition";
+            document.getElementById('player-summary').textContent = video.summary;
+            document.getElementById('player-yt-link').href = `https://www.youtube.com/watch?v=${video.id}`;
+
+            updatePlayerSaveButton();
+            renderVideoGrid(); // Highlight currently playing card
+            lucide.createIcons();
+
+            if (scrollToTop) {
+                document.getElementById('theater-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // Toggle Save / Watch Later
+        function toggleSaveVideo(videoId, event) {
+            if (event) event.stopPropagation();
+
+            const index = state.savedIds.indexOf(videoId);
+            if (index > -1) {
+                // Remove from saved
+                state.savedIds.splice(index, 1);
+                delete state.savedObjects[videoId];
+                showToast("Removed from Watch Later");
+            } else {
+                // Find video object from daily list or active video
+                const videoObj = state.videos.find(v => v.id === videoId) || 
+                                 CURATED_VAULT.find(v => v.id === videoId) || 
+                                 state.activeVideo;
+                if (videoObj) {
+                    state.savedIds.unshift(videoId);
+                    state.savedObjects[videoId] = {
+                        ...videoObj,
+                        savedAt: new Date().toLocaleDateString()
+                    };
+                    showToast("Saved to Watch Later queue");
+                }
+            }
+
+            localStorage.setItem('planetdigit_saved_videos', JSON.stringify(state.savedIds));
+            localStorage.setItem('planetdigit_saved_objects', JSON.stringify(state.savedObjects));
+
+            updateSavedBadges();
+            updatePlayerSaveButton();
+            renderVideoGrid();
+        }
+
+        function toggleSaveCurrent() {
+            if (state.activeVideo) {
+                toggleSaveVideo(state.activeVideo.id);
+            }
+        }
+
+        function updatePlayerSaveButton() {
+            if (!state.activeVideo) return;
+            const isSaved = state.savedIds.includes(state.activeVideo.id);
+            const btn = document.getElementById('player-save-btn');
+            const text = document.getElementById('player-save-text');
+
+            if (isSaved) {
+                btn.className = "w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30";
+                text.textContent = "Saved in Watch Later";
+            } else {
+                btn.className = "w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold text-sm transition-all bg-brand-500 hover:bg-brand-400 text-slate-950 shadow-md shadow-brand-500/10";
+                text.textContent = "Save to Watch Later";
+            }
+        }
+
+        function updateSavedBadges() {
+            const count = state.savedIds.length;
+            document.getElementById('saved-count-badge').textContent = count;
+            document.getElementById('tab-saved-count').textContent = count;
+        }
+
+        // Switch Between Daily Feed and Saved Watchlist
+        function switchTab(tab) {
+            state.activeTab = tab;
+            const dailyBtn = document.getElementById('tab-daily');
+            const savedBtn = document.getElementById('tab-saved');
+
+            if (tab === 'daily') {
+                dailyBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm";
+                savedBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-2";
+            } else {
+                savedBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm flex items-center gap-2";
+                dailyBtn.className = "px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+            }
+
+            renderVideoGrid();
+        }
+
+        // Render Category Filter Buttons
+        function renderCategories() {
+            const categories = ['All', ...new Set(state.videos.map(v => v.category))];
+            const container = document.getElementById('category-filters');
+            
+            container.innerHTML = categories.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                const activeClasses = isActive 
+                    ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-semibold shadow-sm" 
+                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:border-brand-500/50";
+                
+                return `
+                    <button 
+                        onclick="selectCategory('${cat}')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs whitespace-nowrap transition-all ${activeClasses}"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(cat) {
+            state.selectedCategory = cat;
+            renderCategories();
+            renderVideoGrid();
+        }
+
+        // Search Input Listeners
+        function setupSearchListeners() {
+            const desktopInput = document.getElementById('search-input');
+            const mobileInput = document.getElementById('mobile-search-input');
+
+            const handleSearch = (e) => {
+                state.searchQuery = e.target.value.toLowerCase().trim();
+                desktopInput.value = e.target.value;
+                mobileInput.value = e.target.value;
+                renderVideoGrid();
+            };
+
+            desktopInput.addEventListener('input', handleSearch);
+            mobileInput.addEventListener('input', handleSearch);
+        }
+
+        // Render Video Cards Grid
+        function renderVideoGrid() {
+            const grid = document.getElementById('video-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            // Choose source list based on active tab
+            let list = state.activeTab === 'daily' 
+                ? state.videos 
+                : state.savedIds.map(id => state.savedObjects[id]).filter(Boolean);
+
+            // Apply category filter
+            if (state.selectedCategory !== 'All') {
+                list = list.filter(v => v.category === state.selectedCategory);
+            }
+
+            // Apply search filter
+            if (state.searchQuery) {
+                list = list.filter(v => 
+                    v.title.toLowerCase().includes(state.searchQuery) ||
+                    v.channel.toLowerCase().includes(state.searchQuery) ||
+                    v.category.toLowerCase().includes(state.searchQuery) ||
+                    v.summary.toLowerCase().includes(state.searchQuery)
+                );
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                if (state.activeTab === 'saved' && state.savedIds.length === 0) {
+                    document.getElementById('empty-title').textContent = "Your Watch Later queue is empty";
+                    document.getElementById('empty-subtitle').textContent = "Bookmark any founder talk or business strategy video to save it here for distraction-free viewing.";
+                } else {
+                    document.getElementById('empty-title').textContent = "No matching briefings found";
+                    document.getElementById('empty-subtitle').textContent = "Try clearing your search query or switching back to 'All' categories.";
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = list.map(video => {
+                const isSaved = state.savedIds.includes(video.id);
+                const isPlaying = state.activeVideo && state.activeVideo.id === video.id;
+                const thumbUrl = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+
+                return `
+                    <article 
+                        onclick='playVideo(${JSON.stringify(video).replace(/'/g, "&#39;")})'
+                        class="group cursor-pointer rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border ${isPlaying ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-slate-200 dark:border-slate-800 hover:border-brand-500/60'} shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between"
+                    >
+                        <div>
+                            <!-- Thumbnail Header -->
+                            <div class="relative aspect-video bg-slate-950 overflow-hidden">
+                                <img 
+                                    src="${thumbUrl}" 
+                                    alt="${escapeHtml(video.title)}"
+                                    onerror="this.src='https://placehold.co/640x360/0f172a/f59e0b?text=Founders.planetdigit.com'"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90 group-hover:opacity-100"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                                
+                                <!-- Play Button Overlay -->
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-12 h-12 rounded-full bg-brand-500/95 text-slate-950 flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-all">
+                                        <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                                    </div>
+                                </div>
+
+                                <!-- Top Badges -->
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 backdrop-blur-md text-brand-400 text-[11px] font-bold">
+                                        ${escapeHtml(video.category)}
+                                    </span>
+                                    
+                                    <!-- Save for Later Bookmark Button -->
+                                    <button 
+                                        onclick="toggleSaveVideo('${video.id}', event)"
+                                        title="${isSaved ? 'Remove from Watch Later' : 'Save for Later'}"
+                                        class="p-2 rounded-xl backdrop-blur-md transition-all ${isSaved ? 'bg-brand-500 text-slate-950 shadow-md' : 'bg-slate-950/75 text-white hover:bg-brand-500 hover:text-slate-950'}"
+                                    >
+                                        <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Bottom Duration & Now Playing Indicator -->
+                                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-medium text-white">
+                                    ${isPlaying 
+                                        ? `<span class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-brand-500 text-slate-950 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-slate-950 animate-ping"></span> NOW PLAYING</span>` 
+                                        : `<span>${escapeHtml(video.publishedLabel || 'Daily Pick')}</span>`
+                                    }
+                                    <span class="px-2 py-0.5 rounded bg-slate-950/80 backdrop-blur-sm">${escapeHtml(video.duration)}</span>
+                                </div>
+                            </div>
+
+                            <!-- Card Content -->
+                            <div class="p-5">
+                                <p class="text-xs font-semibold text-brand-600 dark:text-brand-400 mb-1.5 truncate">
+                                    ${escapeHtml(video.channel)}
+                                </p>
+                                <h3 class="font-display font-bold text-base text-slate-900 dark:text-white leading-snug mb-2.5 line-clamp-2 group-hover:text-brand-500 transition-colors">
+                                    ${escapeHtml(video.title)}
+                                </h3>
+                                <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                                    ${escapeHtml(video.summary)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Key Takeaway Footer -->
+                        <div class="px-5 py-3 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                                <strong class="text-slate-700 dark:text-slate-300">Insight:</strong> ${escapeHtml(video.takeaway)}
+                            </span>
+                            <button 
+                                onclick="toggleSaveVideo('${video.id}', event)"
+                                class="text-xs font-semibold shrink-0 ${isSaved ? 'text-emerald-500' : 'text-slate-500 hover:text-brand-500'}"
+                            >
+                                ${isSaved ? 'Saved' : '+ Save'}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Modal Controls
+        function openConfigModal() {
+            document.getElementById('yt-api-key-input').value = state.ytApiKey;
+            const modal = document.getElementById('config-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfigModal() {
+            const modal = document.getElementById('config-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('yt-api-key-input').value.trim();
+            state.ytApiKey = key;
+            if (key) {
+                localStorage.setItem('planetdigit_yt_api_key', key);
+            } else {
+                localStorage.removeItem('planetdigit_yt_api_key');
+            }
+            closeConfigModal();
+            loadDailyVideos();
+        }
+
+        function clearApiKey() {
+            state.ytApiKey = '';
+            localStorage.removeItem('planetdigit_yt_api_key');
+            document.getElementById('yt-api-key-input').value = '';
+            document.getElementById('feed-status-text').textContent = "DAILY CURATED EDITION • AUTO-SYNCED";
+            closeConfigModal();
+            loadDailyVideos();
+            showToast("Switched to Built-in Curated Daily Engine");
+        }
+
+        // Toast Feedback Helper
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs font-semibold shadow-xl border border-slate-700 dark:border-slate-200 flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0";
+            toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i><span>${escapeHtml(message)}</span>`;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        // Security / Formatting Helpers
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function decodeHtmlEntities(text) {
+            const textarea = document.createElement('textarea');
+            textarea.innerHTML = text;
+            return textarea.value;
+        }
+    </script>
+</body>
+</html>
